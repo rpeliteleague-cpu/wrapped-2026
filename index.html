@@ -376,7 +376,7 @@
             </button>
           </div>
 
-          <div class="text-xs text-zinc-400">Legenda de arremessos: <strong class="text-zinc-200">Certos✓ / Errados✗ (% acerto)</strong></div>
+          <div class="text-xs text-zinc-400">Legenda de arremessos: <strong class="text-zinc-200">Convertidos / Totais (% acerto)</strong></div>
 
           <div class="overflow-x-auto rounded-2xl border border-white/10">
             <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -583,10 +583,9 @@
     }
 
     function fmtShot(m, a) {
-      if (!a || a <= 0) return '<span class="text-zinc-500">0✓ 0✗ (—)</span>';
-      const miss = Math.max(0, a - m);
+      if (!a || a <= 0) return '<span class="text-zinc-500">0/0 (—)</span>';
       const pct = ((100 * m) / a).toFixed(1);
-      return `<span class="text-emerald-300 font-bold">${m}✓</span> <span class="text-rose-400 font-bold">${miss}✗</span> <span class="text-zinc-400">(${pct}%)</span>`;
+      return `<span class="text-white font-bold">${m}/${a}</span> <span class="text-zinc-400">(${pct}%)</span>`;
     }
 
     function fireConfetti() {
